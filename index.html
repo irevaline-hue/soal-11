@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soal Persamaan Garis</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #b8e0d2; /* hijau pastel */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 520px;
+      width: 90%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #004d40;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    th, td {
+      border: 1px solid #004d40;
+      text-align: center;
+      padding: 8px;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid #004d40;
+    }
+
+    button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      display: block;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .benar {
+      color: green;
+    }
+
+    .salah {
+      color: red;
+    }
+
+    .penjelasan {
+      margin-top: 15px;
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Soal Matematika</h2>
+    <p><strong>Perhatikan tabel berikut!</strong></p>
+
+    <table>
+      <tr>
+        <th>x</th>
+        <th>y</th>
+      </tr>
+      <tr><td>2</td><td>4</td></tr>
+      <tr><td>1</td><td>2</td></tr>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>-1</td><td><input type="number" id="jawaban"></td></tr>
+    </table>
+
+    <p>Tabel di atas menunjukkan titik-titik yang dilalui oleh garis <strong>y - 2x = 0</strong>.<br>
+    Nilai <em>n</em> yang tepat adalah...</p>
+
+    <button onclick="periksaJawaban()">Periksa Jawaban</button>
+
+    <div id="hasil"></div>
+
+    <div class="penjelasan" id="penjelasan">
+      <strong>Penjelasan:</strong><br><br>
+      Persamaan garis: <em>y - 2x = 0</em><br>
+      Maka diperoleh: <em>y = 2x</em><br><br>
+
+      Untuk mencari nilai <em>n</em> saat <em>x = -1</em>:<br>
+      y = 2 × (-1) = -2<br><br>
+      Jadi, <strong>nilai n = -2</strong>.<br><br>
+
+      <u>Rumus gradien:</u><br>
+      <div style="text-align:center; margin-top:5px;">
+        m = (y₂ − y₁) / (x₂ − x₁)
+      </div>
+      <br>
+      Substitusikan nilai titik:<br>
+      <div style="text-align:center; margin-top:5px;">
+        m = (0 − 5) / (2 − 0) = −5 / 2
+      </div>
+      <br>
+      Jadi, <strong>gradien garis = −5/2</strong>.
+    </div>
+  </div>
+
+  <script>
+    function periksaJawaban() {
+      const jawaban = document.getElementById("jawaban").value;
+      const hasil = document.getElementById("hasil");
+      const penjelasan = document.getElementById("penjelasan");
+
+      if (jawaban === "-2") {
+        hasil.innerHTML = "✅ Jawaban benar! Nilai n = -2.";
+        hasil.className = "benar";
+        penjelasan.style.display = "block";
+      } else if (jawaban === "") {
+        hasil.innerHTML = "⚠️ Masukkan jawaban terlebih dahulu.";
+        hasil.className = "salah";
+        penjelasan.style.display = "none";
+      } else {
+        hasil.innerHTML = "❌ Jawaban salah. Nilai n seharusnya -2.";
+        hasil.className = "salah";
+        penjelasan.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
